@@ -160,3 +160,72 @@ shakeButton.addEventListener("click", () => {
   turnOnMotion(); // On iPhone, the first tap asks for motion permission
   shake();
 });
+
+// ---------- 7. Add to Home Screen ----------
+const installButton = document.getElementById("installButton");
+const installSteps = document.getElementById("installSteps");
+const installStepsList = document.getElementById("installStepsList");
+
+// Lets the app open offline once it's on the home screen
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+
+// Already opened from the home screen? Then there's nothing to add.
+const alreadyInstalled =
+  window.matchMedia("(display-mode: standalone)").matches ||
+  navigator.standalone === true;
+
+const isPhone = navigator.maxTouchPoints > 0;
+const isIPhone =
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); // iPads say "Mac"
+
+let installPrompt = null; // Android/Chrome gives us a one-tap install
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault(); // Don't show the browser's own banner; we have a button
+  installPrompt = event;
+  if (!alreadyInstalled) installButton.hidden = false;
+});
+
+// Show the button on phones even before (or without) the one-tap option
+if (isPhone && !alreadyInstalled) {
+  installButton.hidden = false;
+}
+
+function showSteps(steps) {
+  installStepsList.innerHTML = steps.map((step) => `<li>${step}</li>`).join("");
+  installSteps.showModal();
+}
+
+installButton.addEventListener("click", async () => {
+  if (installPrompt) {
+    // Android/Chrome: show the real "Install app" popup
+    installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    installPrompt = null;
+    if (outcome === "accepted") installButton.hidden = true;
+  } else if (isIPhone) {
+    showSteps([
+      "Tap the <strong>Share</strong> button (square with an arrow).",
+      "Scroll down and tap <strong>Add to Home Screen</strong>.",
+      "Tap <strong>Add</strong>.",
+    ]);
+  } else {
+    showSteps([
+      "Tap your browser's <strong>menu</strong> (⋮ or ☰).",
+      "Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.",
+      "Tap <strong>Add</strong> or <strong>Install</strong>.",
+    ]);
+  }
+});
+
+document.getElementById("closeSteps").addEventListener("click", () => {
+  installSteps.close();
+});
+
+// Once it's installed, hide the button
+window.addEventListener("appinstalled", () => {
+  installButton.hidden = true;
+});

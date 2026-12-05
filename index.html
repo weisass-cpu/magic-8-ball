@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Magic 8 Ball</title>
+
+  <!-- App icon and home-screen settings -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="8 Ball">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
   <!-- style.css controls how the page LOOKS -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -22,7 +32,20 @@
 
     <!-- The CTA (call to action) button -->
     <button class="cta" id="shakeButton" type="button">Shake</button>
+
+    <!-- Add to Home Screen button: hidden until the phone can use it -->
+    <button class="install" id="installButton" type="button" hidden>
+      <img src="icons/favicon.png" alt="" width="20" height="20">
+      Add to Home Screen
+    </button>
   </main>
+
+  <!-- Steps shown on phones that can't add the shortcut with one tap (like iPhone) -->
+  <dialog class="steps" id="installSteps">
+    <h2>Add 8 Ball to your Home Screen</h2>
+    <ol id="installStepsList"></ol>
+    <button class="cta" id="closeSteps" type="button">Got it</button>
+  </dialog>
 
   <!-- script.js controls what the page DOES -->
   <script src="script.js"></script>

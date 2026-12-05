@@ -128,6 +128,67 @@ body {
   cursor: wait;
 }
 
+/* ---------- Add to Home Screen button ---------- */
+.install {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  color: #aaa;
+  background: transparent;
+  border: 1px solid #333;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.install[hidden] {
+  display: none;
+}
+
+.install img {
+  border-radius: 50%;
+}
+
+.install:hover,
+.install:focus-visible {
+  color: #fff;
+  border-color: #fff;
+  outline: none;
+}
+
+/* ---------- The how-to popup ---------- */
+.steps {
+  width: min(90vw, 360px);
+  padding: 24px;
+  color: #fff;
+  background: #0d0d0d;
+  border: 1px solid #333;
+  border-radius: 16px;
+  text-align: left;
+}
+
+.steps::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.steps h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+}
+
+.steps ol {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+.steps .cta {
+  display: block;
+  width: 100%;
+}
+
 /* If the computer is set to reduce motion, skip the wobble */
 @media (prefers-reduced-motion: reduce) {
   .shaking,
