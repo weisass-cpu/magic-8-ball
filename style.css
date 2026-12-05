@@ -1,0 +1,137 @@
+/* ---------- Page: all black ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+}
+
+.hint {
+  margin: 0;
+  color: #888;
+}
+
+/* ---------- The 8 ball ---------- */
+.ball {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  /* A soft highlight in the top-left makes the black ball look round */
+  background: radial-gradient(circle at 35% 30%, #3a3a3a 0%, #111 35%, #000 70%);
+  box-shadow: 0 0 0 1px #1c1c1c, 0 20px 60px rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.window {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: #000;
+  border: 2px solid #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.answer {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* The big "8" shown before the first shake */
+.answer.start {
+  font-size: 4rem;
+}
+
+/* While shaking, answers flicker by in grey */
+.answer.flicker {
+  color: #777;
+}
+
+/* The final answer fades and grows in */
+.answer.reveal {
+  animation: reveal 0.4s ease-out;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- The shake animation ---------- */
+.shaking {
+  animation: shake 0.45s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%   { transform: translate(0, 0) rotate(0); }
+  20%  { transform: translate(-10px, 4px) rotate(-6deg); }
+  40%  { transform: translate(9px, -5px) rotate(5deg); }
+  60%  { transform: translate(-7px, 3px) rotate(-4deg); }
+  80%  { transform: translate(6px, -2px) rotate(3deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+
+/* ---------- The CTA button ---------- */
+.cta {
+  min-width: 180px;
+  padding: 14px 32px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #000;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  background: #fff;
+  color: #000;
+  outline: none;
+}
+
+.cta:disabled {
+  cursor: wait;
+}
+
+/* If the computer is set to reduce motion, skip the wobble */
+@media (prefers-reduced-motion: reduce) {
+  .shaking,
+  .answer.reveal {
+    animation: none;
+  }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic 8 Ball</title>
+  <!-- style.css controls how the page LOOKS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1 class="title">Ask the 8 Ball</h1>
+    <p class="hint">Think of a yes-or-no question, then shake.</p>
+
+    <!-- The ball. The answer text goes inside the round "window". -->
+    <div class="ball" id="ball">
+      <div class="window">
+        <!-- aria-live makes screen readers announce the new answer -->
+        <p class="answer" id="answer" aria-live="polite">8</p>
+      </div>
+    </div>
+
+    <!-- The CTA (call to action) button -->
+    <button class="cta" id="shakeButton" type="button">Shake</button>
+  </main>
+
+  <!-- script.js controls what the page DOES -->
+  <script src="script.js"></script>
+</body>
+</html>
