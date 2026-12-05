@@ -38,6 +38,9 @@ const shakeButton = document.getElementById("shakeButton");
 // Show the big "8" before the first shake
 answerText.classList.add("start");
 
+// Remembers the last answer so the same one doesn't come up twice in a row
+let lastFinalAnswer = null;
+
 // ---------- 3. Helpers ----------
 // Pick a random answer that is different from the one showing now
 function randomAnswer() {
@@ -55,6 +58,9 @@ function wait(ms) {
 
 // ---------- 4. What happens when you press the button ----------
 async function shake() {
+  // Already shaking? Ignore this press (or phone shake).
+  if (shakeButton.disabled) return;
+
   // Lock the button so it can't be pressed again mid-shake
   shakeButton.disabled = true;
   ball.classList.add("shaking");
@@ -74,11 +80,83 @@ async function shake() {
   ball.classList.remove("shaking");
   shakeButton.classList.remove("shaking");
   answerText.classList.remove("flicker");
-  answerText.textContent = randomAnswer();
+  // Pick a final answer that isn't the same as last round's answer
+  let finalAnswer;
+  do {
+    finalAnswer = randomAnswer();
+  } while (finalAnswer === lastFinalAnswer);
+  lastFinalAnswer = finalAnswer;
+  answerText.textContent = finalAnswer;
   answerText.classList.add("reveal");
 
   shakeButton.textContent = "Shake again";
   shakeButton.disabled = false;
+
+  // Give the reader a moment before a phone shake can start a new round
+  quietUntil = Date.now() + 1000;
 }
 
-shakeButton.addEventListener("click", shake);
+// ---------- 5. Shake your phone to shake the ball ----------
+// Phones have a motion sensor (accelerometer). It reports how hard the phone
+// is being pushed along 3 directions: x (left/right), y (up/down), z (forward/back).
+// A shake = those numbers changing a lot, very fast.
+
+const SHAKE_STRENGTH = 15; // Higher = you have to shake harder
+let lastReading = null;
+let quietUntil = 0;
+let motionOn = false;
+
+function onMotion(event) {
+  const a = event.accelerationIncludingGravity;
+  if (!a || a.x === null) return;
+
+  if (lastReading) {
+    // How much did the phone's motion change since the last reading?
+    const change =
+      Math.abs(a.x - lastReading.x) +
+      Math.abs(a.y - lastReading.y) +
+      Math.abs(a.z - lastReading.z);
+
+    if (change > SHAKE_STRENGTH && Date.now() > quietUntil) {
+      shake();
+    }
+  }
+  lastReading = { x: a.x, y: a.y, z: a.z };
+}
+
+// Start listening to the motion sensor
+async function turnOnMotion() {
+  if (motionOn || typeof DeviceMotionEvent === "undefined") return;
+
+  // iPhones ask the user for permission first (Android doesn't need to)
+  if (typeof DeviceMotionEvent.requestPermission === "function") {
+    try {
+      const answer = await DeviceMotionEvent.requestPermission();
+      if (answer !== "granted") return;
+    } catch {
+      return;
+    }
+  }
+
+  window.addEventListener("devicemotion", onMotion);
+  motionOn = true;
+}
+
+// Android: start listening right away.
+// iPhone: permission can only be asked after a tap, so we ask on the first button press.
+if (typeof DeviceMotionEvent !== "undefined" &&
+    typeof DeviceMotionEvent.requestPermission !== "function") {
+  turnOnMotion();
+}
+
+// On phones and tablets, tell people they can shake
+if (typeof DeviceMotionEvent !== "undefined" && navigator.maxTouchPoints > 0) {
+  document.querySelector(".hint").textContent =
+    "Think of a yes-or-no question, then tap Shake or shake your phone.";
+}
+
+// ---------- 6. Connect the button ----------
+shakeButton.addEventListener("click", () => {
+  turnOnMotion(); // On iPhone, the first tap asks for motion permission
+  shake();
+});
