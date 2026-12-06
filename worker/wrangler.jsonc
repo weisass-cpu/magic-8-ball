@@ -1,0 +1,25 @@
+// Settings for the Cloudflare Worker. Change a limit here, then redeploy.
+{
+  "name": "magic-8-ball-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "durable_objects": {
+    "bindings": [{ "name": "LIMITER", "class_name": "Limiter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Limiter"] }],
+
+  "vars": {
+    "DAILY_PER_DEVICE": "3",   // AI answers per phone per day
+    "DAILY_PER_IP": "6",       // per internet connection (stops limit-dodging by clearing the browser)
+    "DAILY_TOTAL": "100",      // for everyone combined, the hard daily cap
+    "ALLOWED_ORIGINS": "https://weisass-cpu.github.io,http://localhost:8000"
+  },
+
+  // Secrets are NOT stored here. They are set with:
+  //   npx wrangler secret put ANTHROPIC_API_KEY
+  //   npx wrangler secret put ACCESS_CODE
+
+  "observability": { "enabled": true }
+}

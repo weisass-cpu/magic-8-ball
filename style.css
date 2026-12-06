@@ -189,6 +189,137 @@ body {
   width: 100%;
 }
 
+/* ---------- Question box + mic ---------- */
+.ask {
+  display: flex;
+  gap: 8px;
+  width: min(100%, 340px);
+}
+
+.question {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 1rem; /* 16px+ stops iPhones from zooming in on tap */
+  color: #fff;
+  background: #0d0d0d;
+  border: 1px solid #333;
+  border-radius: 999px;
+  outline: none;
+}
+
+.question:focus {
+  border-color: #fff;
+}
+
+.question::placeholder {
+  color: #666;
+}
+
+.mic {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #0d0d0d;
+  border: 1px solid #333;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.mic[hidden] {
+  display: none;
+}
+
+.mic:hover,
+.mic:focus-visible {
+  border-color: #fff;
+  outline: none;
+}
+
+/* Red pulsing ring while listening */
+.mic.listening {
+  color: #ff4d4d;
+  border-color: #ff4d4d;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.5); }
+  50%      { box-shadow: 0 0 0 8px rgba(255, 77, 77, 0); }
+}
+
+/* ---------- Status, help and small links ---------- */
+.status {
+  margin: -8px 0 0;
+  min-height: 1.2em;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.help {
+  margin: -8px 0 0;
+  max-width: 320px;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.help[hidden],
+.error[hidden] {
+  display: none;
+}
+
+.link {
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 0.85rem;
+  color: #888;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: #fff;
+  outline: none;
+}
+
+.dialog-text {
+  margin: 0 0 16px;
+  color: #ccc;
+  line-height: 1.4;
+}
+
+#codeForm .question {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+#codeForm .link {
+  display: block;
+  margin: 8px auto 0;
+}
+
+.error {
+  margin: 0 0 12px;
+  color: #ff6b6b;
+  font-size: 0.9rem;
+}
+
+/* Smaller ball on short phone screens so everything fits */
+@media (max-height: 760px) {
+  .app { gap: 16px; }
+  .ball { width: 250px; height: 250px; }
+  .window { width: 140px; height: 140px; }
+  .title { font-size: 1.6rem; }
+}
+
 /* If the computer is set to reduce motion, skip the wobble */
 @media (prefers-reduced-motion: reduce) {
   .shaking,
