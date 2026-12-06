@@ -97,7 +97,7 @@ async function shake() {
   helpText.hidden = true;
   ball.classList.add("shaking");
   shakeButton.classList.add("shaking");
-  answerText.classList.remove("start", "reveal");
+  answerText.classList.remove("start", "reveal", "long");
   answerText.classList.add("flicker");
 
   // Flash through answers, starting fast and slowing down (~1.5 seconds).
@@ -130,6 +130,7 @@ async function shake() {
   }
   lastFinalAnswer = finalAnswer;
   answerText.textContent = finalAnswer;
+  answerText.classList.toggle("long", finalAnswer.length > 30); // caring replies need smaller text
   answerText.classList.add("reveal");
 
   shakeButton.textContent = "Shake again";

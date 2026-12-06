@@ -67,6 +67,12 @@ body {
   text-transform: uppercase;
 }
 
+/* Longer "drop the act" replies use smaller text so they fit the window */
+.answer.long {
+  font-size: 0.85rem;
+  padding: 0 14px;
+}
+
 /* The big "8" shown before the first shake */
 .answer.start {
   font-size: 4rem;

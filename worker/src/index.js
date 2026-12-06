@@ -185,7 +185,7 @@ export default {
         .filter((block) => block.type === "text")
         .map((block) => block.text)
         .join("");
-      const result = cleanAnswer(raw);
+      const result = cleanAnswer(raw, message.stop_reason);
       if (!result) throw new Error("empty reply");
 
       return json({ ...result, remaining }, 200, cors);
