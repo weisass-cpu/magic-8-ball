@@ -14,7 +14,7 @@
     "DAILY_PER_DEVICE": "3",   // AI answers per phone per day
     "DAILY_PER_IP": "6",       // per internet connection (stops limit-dodging by clearing the browser)
     "DAILY_TOTAL": "100",      // for everyone combined, the hard daily cap
-    "ALLOWED_ORIGINS": "https://weisass-cpu.github.io,http://localhost:8000"
+    "ALLOWED_ORIGINS": "https://ask-the-8ball.pages.dev,https://weisass-cpu.github.io,http://localhost:8000"
   },
 
   // Secrets are NOT stored here. They are set with:
