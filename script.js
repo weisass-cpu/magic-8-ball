@@ -53,7 +53,7 @@ if (!deviceId) {
 let accessCode = localStorage.getItem("accessCode") || "";
 let remaining = null; // AI answers left today (null = not known yet)
 
-// Show the big "8" before the first shake
+// Show a big "?" in the window before the first shake
 answerText.classList.add("start");
 
 // Remembers the last answer so the same one doesn't come up twice in a row

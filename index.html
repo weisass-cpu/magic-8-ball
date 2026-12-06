@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="icons/favicon.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#1a0710">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="8 Ball">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -18,6 +18,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Background: a fortune teller's tent with smoke drifting up (decoration only) -->
+  <div class="tent" aria-hidden="true">
+    <span class="smoke s1"></span>
+    <span class="smoke s2"></span>
+    <span class="smoke s3"></span>
+    <span class="smoke s4"></span>
+  </div>
+
   <main class="app">
     <h1 class="title">Ask the 8 Ball</h1>
     <p class="hint">Think of a yes-or-no question, then shake.</p>
@@ -36,9 +44,11 @@
 
     <!-- The ball. The answer text goes inside the round "window". -->
     <div class="ball" id="ball">
+      <!-- The classic white "8" circle on top of the ball -->
+      <div class="logo" aria-hidden="true">8</div>
       <div class="window">
         <!-- aria-live makes screen readers announce the new answer -->
-        <p class="answer" id="answer" aria-live="polite">8</p>
+        <p class="answer" id="answer" aria-live="polite">?</p>
       </div>
     </div>
 
