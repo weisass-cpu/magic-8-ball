@@ -44,7 +44,7 @@ const codeButton = document.getElementById("codeButton");
 const API_URL = "https://magic-8-ball-api.weisass.workers.dev";
 
 // Who's asking: a random ID saved on this phone, so the server can count
-// "3 per day" per phone. It isn't linked to the person in any way.
+// "10 per day" per phone. It isn't linked to the person in any way.
 let deviceId = localStorage.getItem("deviceId");
 if (!deviceId) {
   deviceId = crypto.randomUUID();

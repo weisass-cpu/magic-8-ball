@@ -11,8 +11,8 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Limiter"] }],
 
   "vars": {
-    "DAILY_PER_DEVICE": "3",   // AI answers per phone per day
-    "DAILY_PER_IP": "6",       // per internet connection (stops limit-dodging by clearing the browser)
+    "DAILY_PER_DEVICE": "10",  // AI answers per phone per day
+    "DAILY_PER_IP": "20",      // per internet connection (stops limit-dodging by clearing the browser)
     "DAILY_TOTAL": "100",      // for everyone combined, the hard daily cap
     "ALLOWED_ORIGINS": "https://ask-the-8ball.pages.dev,https://weisass-cpu.github.io,http://localhost:8000"
   },
