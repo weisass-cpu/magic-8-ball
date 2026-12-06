@@ -87,29 +87,28 @@ body {
 }
 
 /* ---------- The 8 ball ---------- */
+/* --ball is the ball's size; the logo and window are sized from it,
+   so they keep their shape on every screen */
 .ball {
+  --ball: min(360px, 88vw);
   position: relative;
-  width: min(360px, 88vw);
-  height: min(360px, 88vw);
+  width: var(--ball);
+  height: var(--ball);
   border-radius: 50%;
   /* A soft highlight in the top-left makes the black ball look round */
   background: radial-gradient(circle at 35% 25%, #4a4a4a 0%, #141414 32%, #000 68%);
   /* a warm glow underneath, as if lit by the lantern */
   box-shadow: 0 0 0 1px #1c1c1c, 0 25px 70px rgba(255, 150, 60, 0.18), 0 0 120px rgba(160, 60, 200, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 14%; /* pushes the window down to leave room for the 8 */
 }
 
 /* The classic white circle with a black 8, near the top of the ball */
 .logo {
   position: absolute;
-  top: 6%;
+  top: calc(var(--ball) * 0.06);
   left: 50%;
   transform: translateX(-50%);
-  width: 19%;
-  height: 19%;
+  width: calc(var(--ball) * 0.1);
+  height: calc(var(--ball) * 0.1);
   border-radius: 50%;
   background: radial-gradient(circle at 40% 35%, #fff 0%, #e8e8e8 70%, #cfcfcf 100%);
   color: #000;
@@ -118,14 +117,20 @@ body {
   justify-content: center;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 700;
-  font-size: clamp(1.8rem, 9vw, 2.5rem);
+  font-size: calc(var(--ball) * 0.07);
   line-height: 1;
-  box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.25);
 }
 
+/* Width and height are the same number, so the window is always a perfect circle */
 .window {
-  width: 56%;
-  aspect-ratio: 1; /* always a circle */
+  position: absolute;
+  top: calc(var(--ball) * 0.22);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--ball) * 0.62);
+  height: calc(var(--ball) * 0.62);
+  overflow: hidden;
   border-radius: 50%;
   background: #000;
   border: 2px solid #2a2a2a;
@@ -398,8 +403,7 @@ body {
 /* Smaller ball on short phone screens so everything fits */
 @media (max-height: 760px) {
   .app { gap: 16px; }
-  .ball { width: min(290px, 80vw); height: min(290px, 80vw); }
-  .logo { font-size: 1.9rem; }
+  .ball { --ball: min(290px, 80vw); }
   .answer.long { font-size: 0.82rem; }
   .title { font-size: 1.7rem; }
 }
